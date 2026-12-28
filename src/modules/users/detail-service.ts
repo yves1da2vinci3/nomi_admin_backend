@@ -273,8 +273,10 @@ export async function getUserAdminDetail(
   let diaryAverageWordScore: number | null = null;
   try {
     const nomiCoreUrl = (process.env.NOMI_CORE_URL || "http://localhost:8088").replace(/\/+$/, "");
+    const secret = process.env.INTERNAL_API_SECRET?.trim();
     const voiceRes = await fetch(
-      `${nomiCoreUrl}/v1/diary/voice-stats?user_id=${encodeURIComponent(user.uid)}`
+      `${nomiCoreUrl}/v1/diary/voice-stats?user_id=${encodeURIComponent(user.uid)}`,
+      { headers: secret ? { "X-Internal-Secret": secret } : {} }
     );
     if (voiceRes.ok) {
       const voiceJson = (await voiceRes.json()) as {
